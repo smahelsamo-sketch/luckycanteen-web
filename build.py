@@ -9,6 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 OBJEDNAVKA = "https://luckycanteen.order.app.hd.digital/menus"
+BOLT = "https://food.bolt.eu/sk-sk/326-bratislava/p/5782513-lucky-canteen-aircraft/"
+BISTRO = "https://www.bistro.sk/restauracia/lucky-canteen-aircraft-new"
 MENUCKA = "https://www.menucka.sk/widget/main/luckycanteen/weekmenu"
 
 NAV = [("", "Úvod"), ("o-nas/", "O nás"), ("denne-menu/", "Denné menu"), ("ranajkove-menu/", "Raňajkové menu"),
@@ -44,6 +46,14 @@ nav a:hover,nav a[aria-current]{{border-bottom-color:var(--red)}}
 .btn:hover{{background:var(--red);border-color:var(--red);color:#fff}}
 .hero .btn{{color:#fff;margin:8px}}
 .btn.red{{background:var(--red);border-color:var(--red);color:#fff}}.btn.red:hover{{background:var(--red-dark)}}
+.order{{max-width:520px;margin:6px auto 0}}
+.hero .order-label{{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:15px;margin:4px 0 10px;opacity:.85}}
+.obtn{{display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;text-transform:uppercase;text-decoration:none;font-size:17px;line-height:1.3;padding:13px 18px;border:2px solid #fff;color:#fff;transition:background .15s,border-color .15s,color .15s}}
+.obtn b{{font-weight:500;margin-left:.3em}}.obtn span{{margin-right:10px}}
+.obtn.main{{background:var(--red);border-color:var(--red);font-size:19px;padding:15px 18px}}.obtn.main:hover{{background:var(--red-dark);border-color:var(--red-dark)}}
+.order-row{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}}
+.obtn.bolt:hover{{background:#34d186;border-color:#34d186;color:#111}}.obtn.bistro:hover{{background:#fff;color:#111}}
+@media (max-width:560px){{.order-row{{grid-template-columns:1fr}}}}
 section{{padding:70px 0}}
 .title{{font-size:clamp(30px,4.5vw,44px);text-transform:uppercase;text-align:center}}
 .grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}}
@@ -86,7 +96,7 @@ footer a{{color:#fff}}footer small{{display:block;text-align:center;margin-top:4
 """
 
 FOOTER = """<footer><div class="wrap"><div class="cols">
-<div><h3>Naša adresa</h3>Ivánska cesta 30/B, Bratislava</div>
+<div><h3>Naša adresa</h3>Ivanská cesta 30/B, Bratislava</div>
 <div><h3>Otvorené Po - Pia</h3>Raňajky: 7:00 - 10:30<br>Obedy: 11:00 - 14:00</div>
 <div><h3>Kontakt</h3>Tel: <a href="tel:+421948130504">+421948130504</a><br>Email: <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a></div>
 </div><small><a href="UP/ochrana-sukromia/">Ochrana súkromia a cookies</a> · <a href="javascript:lcCookies()">Nastavenia cookies</a><br>© 2026 Vytvorené s láskou DigiLaf</small></div></footer>"""
@@ -164,10 +174,13 @@ def sub_hero(title):
 MENUCKA_BLOCK = f'<div class="widget"><iframe class="menucka" src="{MENUCKA}" title="Týždenné menu – Menučka.sk" loading="lazy"></iframe></div>'
 
 page("", "Denné menu a raňajky pri letisku Bratislava | Lucky Canteen",
-     "Lucky Canteen – moderná kantína v budove Aircraft na Ivánskej ceste. Denné menu, raňajky a rozvoz pri letisku Bratislava.",
+     "Lucky Canteen – moderná kantína v budove Aircraft na Ivanskej ceste. Denné menu, raňajky a rozvoz pri letisku Bratislava.",
      f"""<section class="hero"><div class="wrap"><h1>Chutné denné menu a raňajky<br>pri letisku v Bratislave<br>už aj na rozvoz</h1>
-<p>Vitajte v Lucky Canteen, vašej modernej kantíne priamo v budove Aircraft na Ivánskej ceste. Sme tu pre všetkých, ktorí hľadajú poctivé, rýchle a cenovo dostupné jedlo v okolí bratislavského letiska a obchodných zón v Ružinove - Galvaniho. Či už sa ponáhľate na ranný míting, alebo hľadáte kvalitný obed s kolegami, u nás ste vždy vítaní.</p>
-<a class="btn" href="denne-menu/">Menu</a><br><a class="btn" href="{OBJEDNAVKA}">Online objednávka</a></div></section>
+<p>Vitajte v Lucky Canteen, vašej modernej kantíne priamo v budove Aircraft na Ivanskej ceste. Sme tu pre všetkých, ktorí hľadajú poctivé, rýchle a cenovo dostupné jedlo v okolí bratislavského letiska a obchodných zón v Ružinove - Galvaniho. Či už sa ponáhľate na ranný míting, alebo hľadáte kvalitný obed s kolegami, u nás ste vždy vítaní.</p>
+<a class="btn" href="denne-menu/">Menu</a>
+<div class="order"><p class="order-label">Objednaj tu:</p>
+<a class="obtn main" href="{OBJEDNAVKA}"><span aria-hidden="true">🛵</span>Objednaj si náš rozvoz</a>
+<div class="order-row"><a class="obtn bolt" href="{BOLT}" target="_blank" rel="noopener">Objednaj cez <b>Bolt Food</b></a><a class="obtn bistro" href="{BISTRO}" target="_blank" rel="noopener">Objednaj cez <b>Bistro.sk</b></a></div></div></div></section>
 <section><div class="wrap grid2"><div class="center"><h2 class="title">Raňajkové menu</h2><img src="IMG/jedlo.jpg" alt="Raňajky" style="max-width:min(300px,100%);margin:0 auto 24px">
 <a class="btn" href="ranajkove-menu/">Pozrieť celé raňajkové menu</a></div><div>{menu_list(RANAJKY_UVOD)}</div></div></section>
 <section class="black both"><div class="wrap photos"><img src="IMG/foto4.jpg" alt=""><img src="IMG/foto1.jpg" alt=""><img src="IMG/foto5.jpg" alt=""></div></section>
@@ -181,24 +194,24 @@ page("", "Denné menu a raňajky pri letisku Bratislava | Lucky Canteen",
      "", popup=True)
 
 page("o-nas", "O nás | Poctivá kantína v budove Aircraft | Lucky Canteen",
-     "Lucky Canteen – poctivá kantína na Ivánskej ceste v budove Aircraft pri letisku Bratislava.",
+     "Lucky Canteen – poctivá kantína na Ivanskej ceste v budove Aircraft pri letisku Bratislava.",
      sub_hero("LUCKY CANTEEN") + """<section class="text"><div class="wrap">
-<h2>Vaša poctivá kantína na Ivánskej ceste</h2>
+<h2>Vaša poctivá kantína na Ivanskej ceste</h2>
 <p>Sme Lucky Canteen a veríme, že stravovanie počas pracovného dňa by nemalo byť len nutnou rutinou, ale chvíľou, na ktorú sa budete tešiť. Naším cieľom je priniesť kvalitné, čerstvé a s radosťou pripravené jedlo ľuďom, ktorí pracujú v rýchlom tempe a potrebujú dobiť energiu na zvyšok dňa.</p>
 <h2>Rýchle obedy bez kompromisov v kvalite</h2>
 <p>Koncept Lucky Canteen vznikol z jednoduchej myšlienky: ponúknuť ľuďom pracujúcim v okolí poctivé jedlo, aké by si uvarili sami doma, ak by na to mali čas.</p>
 <p>Zabudnite na stereotypy o unavených závodných jedálňach. U nás v kuchyni nerobíme skratky. Zakladáme si na starostlivo vyberaných surovinách, osvedčených receptoch a vyvážených porciách. Či už máte práve chuť na výdatnú tradičnú slovenskú klasiku, poctivú polievku, alebo ľahšie a moderné jedlo, naše denné menu zostavujeme tak, aby si v ňom každý našiel to svoje.</p>
 <h2>Prečo práve budova Aircraft?</h2>
-<p>Lokalitu sme si nevybrali náhodou. Naším domovom sa stala budova Aircraft na Ivánskej ceste 30/B, strategické miesto v tesnej blízkosti bratislavského letiska a ružinovských biznis zón. Vieme, že vaša obedná prestávka je často ohraničená časom. Preto sme tu – priamo vo vašom susedstve, aby ste drahocenné minúty nestrácali presunmi cez polovicu mesta. Ak to k nám z kancelárie predsa len nestíhate, náš spoľahlivý rozvoz vám raňajky aj obedy doručí rovno na recepciu alebo na stôl.</p>
+<p>Lokalitu sme si nevybrali náhodou. Naším domovom sa stala budova Aircraft na Ivanskej ceste 30/B, strategické miesto v tesnej blízkosti bratislavského letiska a ružinovských biznis zón. Vieme, že vaša obedná prestávka je často ohraničená časom. Preto sme tu – priamo vo vašom susedstve, aby ste drahocenné minúty nestrácali presunmi cez polovicu mesta. Ak to k nám z kancelárie predsa len nestíhate, náš spoľahlivý rozvoz vám raňajky aj obedy doručí rovno na recepciu alebo na stôl.</p>
 </div></section>""", "o-nas/")
 
-page("denne-menu", "Denné obedové menu Bratislava - Ivánska cesta | Lucky Canteen",
+page("denne-menu", "Denné obedové menu Bratislava - Ivanská cesta | Lucky Canteen",
      "Aktuálne denné obedové menu Lucky Canteen – zastavte sa alebo objednajte donášku.",
      sub_hero("Aktuálne denné obedové menu: Zastavte sa alebo objednajte donášku")
      + f'<section><div class="wrap">{MENUCKA_BLOCK}</div></section>', "denne-menu/")
 
 page("ranajkove-menu", "Raňajky Bratislava letisko | Raňajkové menu | Lucky Canteen",
-     "Raňajkové menu Lucky Canteen pri letisku Bratislava – Ivánska cesta 30/B.",
+     "Raňajkové menu Lucky Canteen pri letisku Bratislava – Ivanská cesta 30/B.",
      sub_hero("RAŇAJKOVÉ MENU") + f"""<section><div class="wrap grid2"><img src="IMG/jedlo.jpg" alt="Raňajky" style="max-width:min(360px,100%);margin:0 auto">
 <div>{menu_list(RANAJKY_VSETKY)}</div></div>
 <div class="wrap text" style="margin-top:30px"><p>Všetky vaječné raňajky pripravujeme zo 4 kvalitných vajec z voľného výbehu (Slovensko)</p>
@@ -206,19 +219,19 @@ page("ranajkove-menu", "Raňajky Bratislava letisko | Raňajkové menu | Lucky C
 <p>Každý deň pre vás pripravujeme aj:<br>– domáce dezerty,<br>– smoothie bowls,<br>– proteínové nátierky<br>a vždy čerstvé pečivo priamo z remeselnej pekárne.</p></div></section>""",
      "ranajkove-menu/")
 
-page("kontakt", "Kontakt, adresa a donáška | Aircraft, Ivánska cesta | Lucky Canteen",
-     "Kontakt na Lucky Canteen: Ivánska cesta 30/B (Aircraft), Bratislava.",
+page("kontakt", "Kontakt, adresa a donáška | Aircraft, Ivanská cesta | Lucky Canteen",
+     "Kontakt na Lucky Canteen: Ivanská cesta 30/B (Aircraft), Bratislava.",
      sub_hero("Kontakt:<br>Tešíme sa na vašu návštevu") + """<section><div class="wrap grid2" style="align-items:start">
 <div><h2>Kontakt</h2><p>Ak máte akékoľvek otázky, neváhajte nás kontaktovať.</p>
 <p>☏ <a href="tel:+421948130504">+421 948 130 504</a></p><p>✉ <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a></p></div>
-<div><h2>Naša adresa</h2><p><a href="https://maps.google.com/?q=Iv%C3%A1nska+cesta+30%2FB+Bratislava"><strong>Ivánska cesta 30/B, Bratislava</strong></a></p>
-<img src="IMG/aircraft.jpg" alt="Budova Aircraft, Ivánska cesta 30/B"></div></div></section>""", "kontakt/")
+<div><h2>Naša adresa</h2><p><a href="https://maps.google.com/?q=Ivansk%C3%A1+cesta+30%2FB+Bratislava"><strong>Ivanská cesta 30/B, Bratislava</strong></a></p>
+<img src="IMG/aircraft.jpg" alt="Budova Aircraft, Ivanská cesta 30/B"></div></div></section>""", "kontakt/")
 
 page("ochrana-sukromia", "Ochrana súkromia a cookies | Lucky Canteen",
      "Zásady ochrany osobných údajov a používania cookies na webe Lucky Canteen.",
      sub_hero("Ochrana súkromia a cookies") + """<section class="text"><div class="wrap">
 <h2>Prevádzkovateľ</h2>
-<p>Sasam s.r.o., Medveďovej 19, 851 04 Bratislava, IČO 57589801 (prevádzka Lucky Canteen, Ivánska cesta 30/B, Bratislava). Kontakt: <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a>, +421 948 130 504.</p>
+<p>Sasam s.r.o., Medveďovej 19, 851 04 Bratislava, IČO 57589801 (prevádzka Lucky Canteen, Ivanská cesta 30/B, Bratislava). Kontakt: <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a>, +421 948 130 504.</p>
 <h2>Cookies a podobné technológie</h2>
 <p><strong>Nevyhnutné</strong> – uloženie vašej voľby v cookie lište a zobrazenia popup okna (v úložisku prehliadača). Bez nich web nefunguje správne, súhlas sa nevyžaduje.</p>
 <p><strong>Analytické – Google Analytics 4</strong> (cez Google Tag Manager): anonymné štatistiky návštevnosti (ktoré stránky sa čítajú, z akého zariadenia a zdroja ste prišli). Spúšťajú sa <strong>len s vaším súhlasom</strong>.</p>

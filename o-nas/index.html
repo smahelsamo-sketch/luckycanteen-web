@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>O nás | Poctivá kantína v budove Aircraft | Lucky Canteen</title><meta name="description" content="Lucky Canteen – poctivá kantína na Ivánskej ceste v budove Aircraft pri letisku Bratislava.">
+<title>O nás | Poctivá kantína v budove Aircraft | Lucky Canteen</title><meta name="description" content="Lucky Canteen – poctivá kantína na Ivanskej ceste v budove Aircraft pri letisku Bratislava.">
 <link rel="icon" href="../img/logo-cervene.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
@@ -30,6 +30,14 @@ nav a:hover,nav a[aria-current]{border-bottom-color:var(--red)}
 .btn:hover{background:var(--red);border-color:var(--red);color:#fff}
 .hero .btn{color:#fff;margin:8px}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}.btn.red:hover{background:var(--red-dark)}
+.order{max-width:520px;margin:6px auto 0}
+.hero .order-label{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:15px;margin:4px 0 10px;opacity:.85}
+.obtn{display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;text-transform:uppercase;text-decoration:none;font-size:17px;line-height:1.3;padding:13px 18px;border:2px solid #fff;color:#fff;transition:background .15s,border-color .15s,color .15s}
+.obtn b{font-weight:500;margin-left:.3em}.obtn span{margin-right:10px}
+.obtn.main{background:var(--red);border-color:var(--red);font-size:19px;padding:15px 18px}.obtn.main:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.order-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.obtn.bolt:hover{background:#34d186;border-color:#34d186;color:#111}.obtn.bistro:hover{background:#fff;color:#111}
+@media (max-width:560px){.order-row{grid-template-columns:1fr}}
 section{padding:70px 0}
 .title{font-size:clamp(30px,4.5vw,44px);text-transform:uppercase;text-align:center}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}
@@ -76,16 +84,16 @@ footer a{color:#fff}footer small{display:block;text-align:center;margin-top:40px
 <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button>
 <nav><a href="../">Úvod</a><a href="../o-nas/" aria-current=page>O nás</a><a href="../denne-menu/">Denné menu</a><a href="../ranajkove-menu/">Raňajkové menu</a><a href="https://www.tysomaru.sk/blog/">Blog</a><a href="../kontakt/">Kontakt</a><a href="https://www.tysomaru.sk/uvod/">Ty Somaru</a><a href="https://luckycanteen.order.app.hd.digital/menus">Online objednávka</a></nav></div></header>
 <main><section class="hero sub"><div class="wrap"><h1>LUCKY CANTEEN</h1></div></section><section class="text"><div class="wrap">
-<h2>Vaša poctivá kantína na Ivánskej ceste</h2>
+<h2>Vaša poctivá kantína na Ivanskej ceste</h2>
 <p>Sme Lucky Canteen a veríme, že stravovanie počas pracovného dňa by nemalo byť len nutnou rutinou, ale chvíľou, na ktorú sa budete tešiť. Naším cieľom je priniesť kvalitné, čerstvé a s radosťou pripravené jedlo ľuďom, ktorí pracujú v rýchlom tempe a potrebujú dobiť energiu na zvyšok dňa.</p>
 <h2>Rýchle obedy bez kompromisov v kvalite</h2>
 <p>Koncept Lucky Canteen vznikol z jednoduchej myšlienky: ponúknuť ľuďom pracujúcim v okolí poctivé jedlo, aké by si uvarili sami doma, ak by na to mali čas.</p>
 <p>Zabudnite na stereotypy o unavených závodných jedálňach. U nás v kuchyni nerobíme skratky. Zakladáme si na starostlivo vyberaných surovinách, osvedčených receptoch a vyvážených porciách. Či už máte práve chuť na výdatnú tradičnú slovenskú klasiku, poctivú polievku, alebo ľahšie a moderné jedlo, naše denné menu zostavujeme tak, aby si v ňom každý našiel to svoje.</p>
 <h2>Prečo práve budova Aircraft?</h2>
-<p>Lokalitu sme si nevybrali náhodou. Naším domovom sa stala budova Aircraft na Ivánskej ceste 30/B, strategické miesto v tesnej blízkosti bratislavského letiska a ružinovských biznis zón. Vieme, že vaša obedná prestávka je často ohraničená časom. Preto sme tu – priamo vo vašom susedstve, aby ste drahocenné minúty nestrácali presunmi cez polovicu mesta. Ak to k nám z kancelárie predsa len nestíhate, náš spoľahlivý rozvoz vám raňajky aj obedy doručí rovno na recepciu alebo na stôl.</p>
+<p>Lokalitu sme si nevybrali náhodou. Naším domovom sa stala budova Aircraft na Ivanskej ceste 30/B, strategické miesto v tesnej blízkosti bratislavského letiska a ružinovských biznis zón. Vieme, že vaša obedná prestávka je často ohraničená časom. Preto sme tu – priamo vo vašom susedstve, aby ste drahocenné minúty nestrácali presunmi cez polovicu mesta. Ak to k nám z kancelárie predsa len nestíhate, náš spoľahlivý rozvoz vám raňajky aj obedy doručí rovno na recepciu alebo na stôl.</p>
 </div></section></main>
 <footer><div class="wrap"><div class="cols">
-<div><h3>Naša adresa</h3>Ivánska cesta 30/B, Bratislava</div>
+<div><h3>Naša adresa</h3>Ivanská cesta 30/B, Bratislava</div>
 <div><h3>Otvorené Po - Pia</h3>Raňajky: 7:00 - 10:30<br>Obedy: 11:00 - 14:00</div>
 <div><h3>Kontakt</h3>Tel: <a href="tel:+421948130504">+421948130504</a><br>Email: <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a></div>
 </div><small><a href="../ochrana-sukromia/">Ochrana súkromia a cookies</a> · <a href="javascript:lcCookies()">Nastavenia cookies</a><br>© 2026 Vytvorené s láskou DigiLaf</small></div></footer>
