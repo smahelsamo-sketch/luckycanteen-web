@@ -116,6 +116,20 @@ COOKIE_CSS = (".cookiebar{display:none;position:fixed;left:0;right:0;bottom:0;z-
               ".cookiebar p{margin:0;flex:1 1 320px;font-size:15px}.cookiebar a{color:#fff;text-decoration:underline}"
               ".cb-btns{display:flex;gap:10px}.btn.cb{background:#fff;color:#111;border:2px solid #fff;min-width:120px;cursor:pointer;font-size:16px}")
 
+EXTRA_CSS = (".hero .facts{font-family:'Oswald',sans-serif;font-size:clamp(16px,2.2vw,20px);letter-spacing:.02em;margin:-4px auto 20px;max-width:900px}"
+             ".hero .facts b{color:#fff;background:var(--red);padding:1px 8px;font-weight:500}"
+             ".band{background:var(--red);color:#fff;text-align:center;padding:18px 16px;font-family:'Oswald',sans-serif;font-size:clamp(17px,2.4vw,22px);letter-spacing:.02em}"
+             ".firmy .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:30px 0}"
+             ".firmy .card{border:2px solid var(--line);padding:22px 20px;text-align:center}"
+             ".firmy .card .ic{font-size:34px;line-height:1;display:block;margin-bottom:10px}"
+             ".firmy .card h3{font-size:22px;text-transform:uppercase;margin-bottom:8px}.firmy .card p{margin:0;color:var(--muted)}"
+             ".firmy .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}"
+             ".popup .box p{margin:-6px 20px 18px}"
+             ".map{width:100%;height:320px;border:0;margin-top:20px}")
+
+OG_IMG = "https://www.luckycanteen.sk/img/hero.jpg"
+SCHEMA = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Lucky Canteen","image":"https://www.luckycanteen.sk/img/hero.jpg","url":"https://www.luckycanteen.sk/","telephone":"+421948130504","email":"objednavky@canteen.sk","priceRange":"€","servesCuisine":["Slovenská","Denné menu","Raňajky"],"address":{"@type":"PostalAddress","streetAddress":"Ivanská cesta 30/B","addressLocality":"Bratislava","postalCode":"82104","addressCountry":"SK"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"14:00"}],"hasMenu":"https://www.luckycanteen.sk/denne-menu/","acceptsReservations":false}</script>"""
+
 COOKIE_BAR = """<div class="cookiebar" id="cookiebar" role="dialog" aria-label="Súhlas s cookies"><div class="wrap">
 <p>Používame cookies na meranie návštevnosti (Google Analytics) a reklamu (Google Ads). Môžete ich prijať alebo odmietnuť. <a href="UP/ochrana-sukromia/">Viac o ochrane súkromia</a></p>
 <div class="cb-btns"><button class="btn cb" onclick="lcConsent('denied')">Odmietnuť</button><button class="btn cb" onclick="lcConsent('granted')">Prijať</button></div></div></div>
@@ -136,17 +150,21 @@ def page(path, title, desc, body, active, popup=False):
     pop = ""
     if popup:
         pop = f"""<div class="popup" id="popup"><div class="box"><button class="close" aria-label="Zavrieť" onclick="closePop()">×</button>
-<img src="{up}img/foto5.jpg" alt=""><h2>Objednať teraz</h2><a class="btn red" href="{OBJEDNAVKA}">Objednať</a></div></div>
+<img src="{up}img/foto5.jpg" alt=""><h2>Objednať teraz</h2><p>Pre firmy: pri hromadnej objednávke <strong>9 + 1 menu zdarma</strong> a dovoz zdarma.</p><a class="btn red" href="{OBJEDNAVKA}">Objednať</a></div></div>
 <script>function closePop(){{document.getElementById('popup').classList.remove('open');try{{sessionStorage.setItem('lcPop','1')}}catch(e){{}}}}
 try{{if(!sessionStorage.getItem('lcPop'))setTimeout(()=>document.getElementById('popup').classList.add('open'),1500)}}catch(e){{}}</script>"""
     html = f"""<!DOCTYPE html>
 <html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Lucky Canteen"><meta property="og:locale" content="sk_SK">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{OG_IMG}">
+<meta property="og:url" content="https://www.luckycanteen.sk/{path + '/' if path else ''}">
+{SCHEMA if not path else ""}
 <link rel="icon" href="{up}img/logo-cervene.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@400;500&display=swap" rel="stylesheet">
 {CONSENT_HEAD}
-<style>{CSS.replace("IMG/", up + "img/")}{COOKIE_CSS}</style></head>
+<style>{CSS.replace("IMG/", up + "img/")}{COOKIE_CSS}{EXTRA_CSS}</style></head>
 <body>
 {GTM_BODY}
 <header><div class="wrap"><a class="logo" href="{up or './'}"><img src="{up}img/logo-invert.png" alt="Lucky Canteen"></a>
@@ -176,11 +194,23 @@ MENUCKA_BLOCK = f'<div class="widget"><iframe class="menucka" src="{MENUCKA}" ti
 page("", "Denné menu a raňajky pri letisku Bratislava | Lucky Canteen",
      "Lucky Canteen – moderná kantína v budove Aircraft na Ivanskej ceste. Denné menu, raňajky a rozvoz pri letisku Bratislava.",
      f"""<section class="hero"><div class="wrap"><h1>Chutné denné menu a raňajky<br>pri letisku v Bratislave<br>už aj na rozvoz</h1>
+<p class="facts"><b>Menu od 8 €</b> · polievka, šalát a nápoj v cene · Po–Pia 7:00–14:00 · Ivanská cesta 30/B</p>
 <p>Vitajte v Lucky Canteen, vašej modernej kantíne priamo v budove Aircraft na Ivanskej ceste. Sme tu pre všetkých, ktorí hľadajú poctivé, rýchle a cenovo dostupné jedlo v okolí bratislavského letiska a obchodných zón v Ružinove - Galvaniho. Či už sa ponáhľate na ranný míting, alebo hľadáte kvalitný obed s kolegami, u nás ste vždy vítaní.</p>
 <a class="btn" href="denne-menu/">Menu</a>
 <div class="order"><p class="order-label">Objednaj tu:</p>
 <a class="obtn main" href="{OBJEDNAVKA}"><span aria-hidden="true">🛵</span>Objednaj si náš rozvoz</a>
 <div class="order-row"><a class="obtn bolt" href="{BOLT}" target="_blank" rel="noopener">Objednaj cez <b>Bolt Food</b></a><a class="obtn bistro" href="{BISTRO}" target="_blank" rel="noopener">Objednaj cez <b>Bistro.sk</b></a></div></div></div></section>
+<div class="band">♻️ Nemáme radi plytvanie – každý deň po 13:00 jedlá z menu za pultom so zľavou 30 %</div>
+<section class="firmy" id="firmy"><div class="wrap"><h2 class="title">Obedy pre firmy</h2>
+<p class="lead">Hľadáte, odkiaľ zabezpečiť obedy pre váš tím? Ponúkame ALL INCLUSIVE denné menu už od 8 € – priamo v budove Aircraft alebo s dovozom k vám do firmy.</p>
+<div class="cards">
+<div class="card"><span class="ic">🍲</span><h3>All inclusive od 8 €</h3><p>Hlavné jedlo + polievka, čerstvý šalát a nápoj zdarma. Každý piatok palacinka k menu zdarma.</p></div>
+<div class="card"><span class="ic">🛵</span><h3>Dovoz zdarma</h3><p>Ku každému hlavnému jedlu polievka, šalát, obaly aj dovoz úplne zdarma.</p></div>
+<div class="card"><span class="ic">🧾</span><h3>Na faktúru</h3><p>Možnosť platby na faktúru a pohodlné objednávanie pre firemných zákazníkov.</p></div>
+<div class="card"><span class="ic">🎁</span><h3>9 + 1 zdarma</h3><p>Pri hromadnej objednávke dostanete 10. menu zdarma. S BTS kartou zľava 1 € na základné menu.</p></div>
+</div>
+<div class="cta"><a class="btn red" href="tel:+421948130504">☏ Zavolajte nám</a><a class="btn" href="mailto:objednavky@canteen.sk?subject=Firemn%C3%A9%20obedy%20%E2%80%93%20ponuka">✉ Chcem ponuku pre firmu</a></div>
+</div></section>
 <section><div class="wrap grid2"><div class="center"><h2 class="title">Raňajkové menu</h2><img src="IMG/jedlo.jpg" alt="Raňajky" style="max-width:min(300px,100%);margin:0 auto 24px">
 <a class="btn" href="ranajkove-menu/">Pozrieť celé raňajkové menu</a></div><div>{menu_list(RANAJKY_UVOD)}</div></div></section>
 <section class="black both"><div class="wrap photos"><img src="IMG/foto4.jpg" alt=""><img src="IMG/foto1.jpg" alt=""><img src="IMG/foto5.jpg" alt=""></div></section>
@@ -225,7 +255,8 @@ page("kontakt", "Kontakt, adresa a donáška | Aircraft, Ivanská cesta | Lucky 
 <div><h2>Kontakt</h2><p>Ak máte akékoľvek otázky, neváhajte nás kontaktovať.</p>
 <p>☏ <a href="tel:+421948130504">+421 948 130 504</a></p><p>✉ <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a></p></div>
 <div><h2>Naša adresa</h2><p><a href="https://maps.google.com/?q=Ivansk%C3%A1+cesta+30%2FB+Bratislava"><strong>Ivanská cesta 30/B, Bratislava</strong></a></p>
-<img src="IMG/aircraft.jpg" alt="Budova Aircraft, Ivanská cesta 30/B"></div></div></section>""", "kontakt/")
+<img src="IMG/aircraft.jpg" alt="Budova Aircraft, Ivanská cesta 30/B"></div></div>
+<div class="wrap"><iframe class="map" src="https://maps.google.com/maps?q=Ivansk%C3%A1+cesta+30%2FB+Bratislava&amp;output=embed" title="Mapa – Lucky Canteen, Ivanská cesta 30/B" loading="lazy"></iframe></div></section>""", "kontakt/")
 
 page("ochrana-sukromia", "Ochrana súkromia a cookies | Lucky Canteen",
      "Zásady ochrany osobných údajov a používania cookies na webe Lucky Canteen.",
