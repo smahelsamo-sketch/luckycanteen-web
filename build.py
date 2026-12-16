@@ -17,7 +17,7 @@ MENUCKA = "https://www.menucka.sk/widget/main/luckycanteen/weekmenu"
 
 NAVIGACIA = "https://www.google.com/maps/dir/?api=1&destination=Lucky+Canteen%2C+Ivansk%C3%A1+cesta+30%2FB%2C+Bratislava"
 NAV = [("", "Úvod"), ("o-nas/", "O nás"), ("denne-menu/", "Denné menu"), ("ranajkove-menu/", "Raňajkové menu"),
-       ("kontakt/", "Kontakt"), (OBJEDNAVKA, "Online objednávka"), ("https://www.tysomaru.sk/uvod/", "Ty Somaru")]
+       ("kontakt/", "Kontakt"), (OBJEDNAVKA, "Online objednávka")]
 
 RANAJKY_UVOD = [("Praženica s jarnou cibuľkou", "4.90€"), ("Volské oká", "4.90€"), ("Ham&eggs", "4.90€"),
                 ("Back&eggs", "4.90€"), ("Omeleta so syrom", "4.90€")]
