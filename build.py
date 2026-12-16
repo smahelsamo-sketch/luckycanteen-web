@@ -27,7 +27,7 @@ TORN_BOTTOM = "polygon(0 0,100% 0,100% 92%,93% 96%,85% 91%,76% 97%,66% 93%,57% 9
 TORN_TOP = "polygon(0 4%,9% 0,19% 5%,29% 1%,39% 6%,50% 1%,61% 5%,71% 0,82% 5%,92% 1%,100% 4%,100% 100%,0 100%)"
 
 CSS = f"""
-:root{{--black:#12271E;--green:#12271E;--lgreen:#2F6950;--brown:#352B2B;--cream:#E8E2DA;--cream-l:#F5F1EC;--red:#F94332;--red-dark:#D93422;--white:#ffffff;--line:#e3dcd2;--muted:#5a514e}}
+:root{{--black:#12271E;--green:#12271E;--lgreen:#2F6950;--brown:#352B2B;--cream:#E8E2DA;--cream-l:#E8E2DA;--red:#F94332;--red-dark:#352B2B;--white:#E8E2DA;--line:rgba(53,43,43,.2);--muted:#352B2B;--sp:96px;--sp-m:60px}}
 *{{box-sizing:border-box}}html{{scroll-behavior:smooth}}
 body{{margin:0;background:var(--white);color:var(--black);font-family:'Work Sans',system-ui,sans-serif;font-size:16px;line-height:1.7;color:var(--brown)}}
 img{{max-width:100%;display:block}}a{{color:var(--red)}}
@@ -37,69 +37,68 @@ header{{position:absolute;top:0;left:0;right:0;z-index:20}}
 header .wrap{{max-width:1200px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}}
 header .logo img{{height:84px;width:auto}}
 nav{{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;justify-content:flex-end}}
-nav a{{color:#fff;text-decoration:none;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.03em;padding-bottom:3px;border-bottom:2px solid transparent}}
+nav a{{color:var(--cream);text-decoration:none;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.03em;padding-bottom:3px;border-bottom:2px solid transparent}}
 nav a:hover,nav a[aria-current]{{border-bottom-color:var(--red)}}
 nav a.nav-cta{{background:var(--red);border:0;padding:8px 16px;border-radius:999px;font-weight:500;box-shadow:0 4px 14px rgba(249,67,50,.45)}}nav a.nav-cta:hover{{background:var(--red-dark)}}
 nav a.nav-ext{{opacity:.75}}
-.menu-toggle{{display:none;background:none;border:1.5px solid #fff;border-radius:999px;color:#fff;font-family:'Oswald',sans-serif;padding:6px 12px;cursor:pointer}}
-.hero{{position:relative;color:#fff;text-align:center;background:linear-gradient(rgba(18,39,30,.72),rgba(18,39,30,.72)),url(IMG/hero.jpg) center/cover;clip-path:{TORN_BOTTOM};padding:170px 0 140px}}
-.hero.sub{{padding:190px 0 120px}}
+.menu-toggle{{display:none;background:none;border:1.5px solid var(--cream);border-radius:999px;color:var(--cream);font-family:'Oswald',sans-serif;padding:6px 12px;cursor:pointer}}
+.hero{{position:relative;color:var(--cream);text-align:center;background:linear-gradient(rgba(18,39,30,.72),rgba(18,39,30,.72)),url(IMG/hero.jpg) center/cover;padding:170px 0 var(--sp)}}
+.hero.sub{{padding:180px 0 var(--sp)}}
 .hero h1{{font-size:clamp(34px,6vw,62px);text-transform:none}}
 .hero p{{max-width:880px;margin:0 auto 26px;font-size:15px}}
 .btn{{display:inline-block;font-family:'Oswald',sans-serif;text-transform:uppercase;text-decoration:none;font-size:17px;padding:12px 30px;border:2px solid currentColor;border-radius:999px;color:var(--green);background:transparent;transition:background .15s,color .15s,border-color .15s}}
-.btn:hover{{background:var(--red);border-color:var(--red);color:#fff}}
-.hero .btn{{color:#fff;margin:8px}}
-.btn.red{{background:var(--red);border-color:var(--red);color:#fff}}.btn.red:hover{{background:var(--red-dark)}}
+.btn:hover{{background:var(--red);border-color:var(--red);color:var(--cream)}}
+.hero .btn{{color:var(--cream);margin:8px}}
+.btn.red{{background:var(--red);border-color:var(--red);color:var(--cream)}}.btn.red:hover{{background:var(--red-dark)}}
 .order{{max-width:520px;margin:6px auto 0}}
 .hero .order-label{{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:15px;margin:4px 0 10px;opacity:.85}}
-.obtn{{border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;text-transform:uppercase;text-decoration:none;font-size:17px;line-height:1.3;padding:13px 18px;border:2px solid #fff;color:#fff;transition:background .15s,border-color .15s,color .15s}}
+.obtn{{border-radius:999px;display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;text-transform:uppercase;text-decoration:none;font-size:17px;line-height:1.3;padding:13px 18px;border:2px solid var(--cream);color:var(--cream);transition:background .15s,border-color .15s,color .15s}}
 .obtn b{{font-weight:500;margin-left:.3em}}.obtn span{{margin-right:10px}}
 .obtn.main{{background:var(--red);border-color:var(--red);font-size:21px;padding:17px 18px;box-shadow:0 8px 26px rgba(249,67,50,.5);animation:lcpulse 2.4s ease-in-out infinite}}
 @keyframes lcpulse{{0%,100%{{box-shadow:0 8px 26px rgba(249,67,50,.45)}}50%{{box-shadow:0 8px 34px rgba(249,67,50,.85)}}}}
 @media (prefers-reduced-motion:reduce){{.obtn.main{{animation:none}}}}.obtn.main:hover{{background:var(--red-dark);border-color:var(--red-dark)}}
 .order-row{{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}}
-.obtn.bolt:hover{{background:#34d186;border-color:#34d186;color:#111}}.obtn.bistro:hover{{background:#fff;color:#111}}
+.obtn.bolt:hover{{background:var(--lgreen);border-color:var(--lgreen);color:var(--cream)}}.obtn.bistro:hover{{background:var(--cream);color:var(--green)}}
 @media (max-width:560px){{.order-row{{grid-template-columns:1fr}}}}
-section{{padding:70px 0}}
+section{{padding:var(--sp) 0}}
 .title{{font-size:clamp(30px,4.5vw,44px);text-transform:uppercase;text-align:center;color:var(--green)}}
-.title::after{{content:"";display:block;width:64px;height:35px;margin:12px auto 0;background:url(IMG/lc-polkruh.svg) center/contain no-repeat}}
+.hl{{position:relative;display:inline-block;white-space:nowrap}}.hl::after{{content:"";position:absolute;left:50%;top:100%;width:min(100%,1.9em);aspect-ratio:222/121;transform:translateX(-50%);background:url(IMG/lc-polkruh.svg) center/contain no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.65,0,.35,1) .15s}}.hl.in::after{{clip-path:inset(0 0 0 0)}}.title,.hero h1,.contact-box h2{{padding-bottom:.6em}}@media (prefers-reduced-motion:reduce){{.hl::after{{transition:none;clip-path:none}}}}
 .grid2{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;align-items:center}}
 .center{{text-align:center}}
 .menu-list{{list-style:none;padding:0;margin:0}}
 .menu-list li{{display:flex;justify-content:space-between;gap:16px;padding:12px 12px;border-bottom:1px solid var(--line);font-family:'Oswald',sans-serif;font-size:18px;color:var(--green)}}.menu-list li span:last-child{{color:var(--red);white-space:nowrap}}
-.black{{background:linear-gradient(rgba(18,39,30,.86),rgba(18,39,30,.86)),url(IMG/lc-pattern-cream.svg) center/520px var(--green);color:#fff;clip-path:{TORN_TOP};margin-top:-30px;padding:90px 0 110px}}
-.black.both{{clip-path:polygon(0 4%,9% 0,19% 5%,29% 1%,39% 6%,50% 1%,61% 5%,71% 0,82% 5%,92% 1%,100% 4%,100% 92%,90% 97%,78% 92%,66% 98%,54% 93%,42% 98%,30% 92%,18% 97%,8% 92%,0 96%)}}
+.black,.kde,.wframe{{position:relative;isolation:isolate;overflow:hidden}}.black::before,.kde::before,.wframe::before{{content:"";position:absolute;inset:-260px;z-index:-1;background:url(IMG/lc-pattern-cream.svg) 0 0/520px;opacity:.1;animation:lcdrift 60s linear infinite}}@keyframes lcdrift{{to{{transform:translate(260px,260px)}}}}@media (prefers-reduced-motion:reduce){{.black::before,.kde::before,.wframe::before{{animation:none}}}}.black{{background:var(--green);color:var(--cream);padding:var(--sp) 0}}
 .photos{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px;align-items:center}}
 .photos img{{width:100%;aspect-ratio:16/11;object-fit:cover}}
 .photos img:nth-child(2){{aspect-ratio:16/13}}
-.widget{{max-width:950px;margin:0 auto;box-shadow:0 2px 18px rgba(0,0,0,.08);border-radius:14px;overflow:hidden}}
-iframe.menucka{{width:100%;min-height:950px;border:0;background:#fff;display:block}}
+.widget{{max-width:950px;margin:0 auto;box-shadow:0 2px 18px rgba(18,39,30,.12);border-radius:14px;overflow:hidden}}
+iframe.menucka{{width:100%;min-height:950px;border:0;background:var(--cream);display:block}}
 .weekly{{width:100%;max-width:970px;height:auto;margin:40px auto 0}}
 .lead{{max-width:820px;margin:0 auto;text-align:center}}
-.contact-band{{position:relative;background:linear-gradient(rgba(18,39,30,.6),rgba(18,39,30,.6)),url(IMG/foto6.jpg) center/cover;padding:130px 20px;clip-path:polygon(0 3%,8% 0,18% 4%,30% 1%,42% 4%,55% 0,68% 4%,80% 1%,92% 4%,100% 1%,100% 97%,90% 100%,78% 97%,66% 100%,54% 96%,42% 100%,30% 97%,18% 100%,8% 97%,0 100%)}}
+.contact-band{{position:relative;background:linear-gradient(rgba(18,39,30,.6),rgba(18,39,30,.6)),url(IMG/foto6.jpg) center/cover;padding:var(--sp) 20px}}
 .contact-box{{background:var(--cream-l);border-radius:22px;max-width:470px;margin:0 auto;padding:40px 30px;text-align:center}}
 .contact-box h2{{font-size:42px;text-transform:uppercase}}
 .contact-box .big{{display:block;overflow-wrap:anywhere;font-family:'Oswald',sans-serif;font-size:clamp(22px,4vw,36px);color:var(--green);margin-top:16px}}
 .contact-box .ico{{color:var(--red)}}
 .text h2{{font-size:clamp(26px,3.6vw,34px);text-align:center;margin-top:34px}}
 .text p{{max-width:820px;margin:0 auto 14px;text-align:center}}
-footer{{background:var(--brown);color:var(--cream);padding:60px 0 24px;margin-top:40px}}
+footer{{background:var(--brown);color:var(--cream);padding:var(--sp-m) 0 24px}}
 footer .cols{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px}}
 footer h3{{font-size:20px;text-transform:uppercase;margin-bottom:10px}}
-footer a{{color:var(--cream)}}footer h3{{color:var(--red)}}footer small{{display:block;text-align:center;margin-top:40px;color:#b9aea6}}
+footer a{{color:var(--cream)}}footer h3{{color:var(--red)}}footer small{{display:block;text-align:center;margin-top:40px;color:var(--cream);opacity:.7}}
 footer .flogo{{height:70px;width:auto;margin-bottom:26px}}
 .sticky-order{{position:fixed;right:18px;bottom:18px;z-index:30;font-size:18px;padding:13px 26px;box-shadow:0 8px 24px rgba(249,67,50,.55)}}
-.popup{{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}}
+.popup{{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(18,39,30,.7);display:none;align-items:center;justify-content:center;z-index:40;padding:16px}}
 .popup.open{{display:flex}}
 .popup .box{{background:var(--cream-l);border-radius:18px;overflow:hidden;max-width:420px;width:100%;margin:0 auto;text-align:center;position:relative}}
 .popup .box img{{width:100%;aspect-ratio:16/10;object-fit:cover}}
 .popup .box h2{{font-size:34px;text-transform:uppercase;margin:24px 0 16px}}
 .popup .box .btn{{margin-bottom:28px}}
-.popup .close{{position:absolute;top:6px;right:10px;background:none;border:0;color:#fff;font-size:30px;cursor:pointer;text-shadow:0 1px 4px #000}}
+.popup .close{{position:absolute;top:6px;right:10px;background:none;border:0;color:var(--cream);font-size:30px;cursor:pointer;text-shadow:0 1px 4px #12271E}}
 @media (max-width:860px){{
  header .wrap{{flex-wrap:wrap}}.menu-toggle{{display:block}}
- nav{{display:none;width:100%;flex-direction:column;align-items:flex-start;background:rgba(0,0,0,.92);padding:14px}}nav.open{{display:flex}}
- header .logo img{{height:58px}}nav a.nav-cta{{margin:6px 0}}.sticky-order{{right:12px;bottom:12px;font-size:16px;padding:11px 20px}}.hero{{padding:140px 0 110px}}section{{padding:50px 0}}.wrap{{padding:0 16px}}
+ nav{{display:none;width:100%;flex-direction:column;align-items:flex-start;background:rgba(18,39,30,.96);padding:14px}}nav.open{{display:flex}}
+ header .logo img{{height:58px}}nav a.nav-cta{{margin:6px 0}}.sticky-order{{right:12px;bottom:12px;font-size:16px;padding:11px 20px}}.hero{{padding:130px 0 var(--sp-m)}}.hero.sub{{padding:130px 0 var(--sp-m)}}section,.contact-band{{padding:var(--sp-m) 16px}}section{{padding-left:0;padding-right:0}}.wrap{{padding:0 16px}}
 }}
 """
 
@@ -119,35 +118,35 @@ try{if(localStorage.getItem('lcConsent')==='granted')gtag('consent','update',{ad
 
 GTM_BODY = f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>'
 
-COOKIE_CSS = (".cookiebar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:#111;color:#fff;padding:16px 0;box-shadow:0 -2px 12px rgba(0,0,0,.3)}"
+COOKIE_CSS = (".cookiebar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:1000;background:var(--green);color:var(--cream);padding:16px 0;box-shadow:0 -2px 12px rgba(18,39,30,.3)}"
               ".cookiebar.open{display:block}.cookiebar .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}"
-              ".cookiebar p{margin:0;flex:1 1 320px;font-size:15px}.cookiebar a{color:#fff;text-decoration:underline}"
-              ".cb-btns{display:flex;gap:10px}.btn.cb{background:#fff;color:#111;border:2px solid #fff;min-width:120px;cursor:pointer;font-size:16px}")
+              ".cookiebar p{margin:0;flex:1 1 320px;font-size:15px}.cookiebar a{color:var(--cream);text-decoration:underline}"
+              ".cb-btns{display:flex;gap:10px}.btn.cb{background:var(--cream);color:var(--green);border:2px solid var(--cream);min-width:120px;cursor:pointer;font-size:16px}")
 
 EXTRA_CSS = (".hero .facts{font-family:'Oswald',sans-serif;font-size:clamp(16px,2.2vw,20px);letter-spacing:.02em;margin:-4px auto 20px;max-width:900px}"
-             ".hero .facts b{color:#fff;background:var(--red);padding:2px 10px;font-weight:500;border-radius:999px;white-space:nowrap;display:inline-block;margin:2px 0}"
+             ".hero .facts b{color:var(--cream);background:var(--red);padding:9px 22px;font-weight:500;border-radius:999px;white-space:nowrap;display:inline-block;margin:6px 4px}"
              ".hero .intro{margin-top:28px;opacity:.9}"
-             ".band{background:var(--red);color:#fff;text-align:center;padding:18px 16px;font-family:'Oswald',sans-serif;font-size:clamp(17px,2.4vw,22px);letter-spacing:.02em}"
+             ".band{background:var(--red);color:var(--cream);text-align:center;padding:18px 16px;font-family:'Oswald',sans-serif;font-size:clamp(17px,2.4vw,22px);letter-spacing:.02em}"
              ".firmy{background:var(--cream-l)}"
              ".firmy .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;margin:30px 0;align-items:start}"
-             ".firmy details{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}"
+             ".firmy details{background:var(--cream);border:2px solid var(--line);border-radius:16px;overflow:hidden}"
              ".firmy details[open]{border-color:var(--red)}"
              ".firmy summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px;font-family:'Oswald',sans-serif;font-size:21px;text-transform:uppercase;color:var(--green)}"
              ".firmy summary::-webkit-details-marker{display:none}"
-             ".firmy summary .ic{font-size:28px;line-height:1}.firmy summary .pm{margin-left:auto;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s}"
+             ".firmy summary .ic{font-size:28px;line-height:1}.firmy summary .pm{margin-left:auto;width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--red);color:var(--cream);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s}"
              ".firmy details[open] .pm{transform:rotate(45deg)}"
              ".firmy details p{margin:0;padding:0 20px 20px 62px;color:var(--muted)}"
              ".claim{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--red);font-size:clamp(15px,2vw,18px);margin:0 0 6px}"
              ".hero h1 em{font-style:normal;position:relative;white-space:nowrap}"
              ".hero .sub-h{font-family:'Oswald',sans-serif;font-size:clamp(18px,2.6vw,24px);font-weight:400;margin:0 auto 16px;max-width:820px}"
              ".navbtn{display:inline-flex;align-items:center;gap:8px}"
-             ".kde{background:linear-gradient(rgba(18,39,30,.86),rgba(18,39,30,.86)),url(IMG/lc-pattern-cream.svg) center/520px var(--green);color:var(--cream)}"
-             ".kde .title{color:#fff}.kde .grid2{align-items:center}.kde img{border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover}"
-             ".kde p{margin:0 0 12px}.kde .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.kde .btn{color:#fff}"
-             ".kde .btn.red{color:#fff}"
+             ".kde{background:var(--green);color:var(--cream)}"
+             ".kde .title{color:var(--cream)}.kde .grid2{align-items:center}.kde img{border-radius:22px;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;background:var(--green)}"
+             ".kde p{margin:0 0 12px}.kde .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}.kde .btn{color:var(--cream)}"
+             ".kde .btn.red{color:var(--cream)}"
              ".firmy .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}"
              ".popup .box p{margin:-6px 20px 18px}"
-             ".map{width:100%;height:320px;border:0;margin-top:20px;border-radius:18px}")
+             ".map{width:100%;height:320px;border:0;margin-top:20px;border-radius:18px}"".wframe{background:var(--green);border-radius:26px;max-width:1010px;margin:44px auto 0;padding:clamp(16px,3vw,34px)}"".wframe .weekly{margin:0 auto;border-radius:14px;box-shadow:0 10px 30px rgba(18,39,30,.45)}"".wframe .wsym{position:absolute;right:clamp(10px,2vw,22px);bottom:clamp(10px,2vw,22px);width:clamp(40px,6vw,64px);height:auto}"".kontakt .kcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-bottom:26px}"".kcard{background:var(--cream);border:2px solid var(--line);border-radius:22px;padding:30px 28px}"".kcard h2{font-size:clamp(26px,3.4vw,32px);text-transform:uppercase;color:var(--green)}"".kcard .kbig{font-family:'Oswald',sans-serif;font-size:clamp(19px,2.4vw,23px);margin:8px 0;color:var(--green);overflow-wrap:anywhere}.kcard .kbig a{color:var(--green);text-decoration:none}"".kcard.dark{background:var(--green);border-color:var(--green);color:var(--cream)}.kcard.dark h2{color:var(--cream)}.kcard.dark a{color:var(--cream)}.kcard.dark .btn{margin-top:6px}"".kmedia{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}"".kmedia .map{margin:0;height:100%;min-height:360px}.kmedia img{width:100%;height:100%;min-height:360px;object-fit:cover;border-radius:18px}""@media (max-width:760px){.kmedia{grid-template-columns:1fr}.kmedia .map,.kmedia img{min-height:260px;height:260px}}")
 
 OG_IMG = "https://www.luckycanteen.sk/img/hero.jpg"
 SCHEMA = """<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Lucky Canteen","image":"https://www.luckycanteen.sk/img/hero.jpg","url":"https://www.luckycanteen.sk/","telephone":"+421948130504","email":"objednavky@canteen.sk","priceRange":"€","servesCuisine":["Slovenská","Denné menu","Raňajky"],"address":{"@type":"PostalAddress","streetAddress":"Ivanská cesta 30/B","addressLocality":"Bratislava","postalCode":"82104","addressCountry":"SK"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"14:00"}],"hasMenu":"https://www.luckycanteen.sk/denne-menu/","acceptsReservations":false}</script>"""
@@ -198,6 +197,8 @@ try{{if(!sessionStorage.getItem('lcPop'))setTimeout(()=>document.getElementById(
 <a class="btn red sticky-order" href="{OBJEDNAVKA}">Objednať teraz</a>
 <script>(function(){{var o=document.querySelector('.hero .order'),b=document.querySelector('.sticky-order');if(!o||!b||!('IntersectionObserver' in window))return;
 new IntersectionObserver(function(e){{b.style.display=e[0].isIntersecting?'none':''}}).observe(o)}})()</script>
+<script>(function(){{var h=document.querySelectorAll('.hl');if(!('IntersectionObserver' in window)){{h.forEach(function(x){{x.classList.add('in')}});return}}
+var o=new IntersectionObserver(function(e){{e.forEach(function(x){{if(x.isIntersecting){{x.target.classList.add('in');o.unobserve(x.target)}}}})}},{{threshold:.6}});h.forEach(function(x){{o.observe(x)}})}})()</script>
 {pop}
 {COOKIE_BAR.replace("UP/", up)}
 </body></html>"""
@@ -218,7 +219,7 @@ MENUCKA_BLOCK = f'<div class="widget"><iframe class="menucka" src="{MENUCKA}" ti
 
 page("", "Denné menu a raňajky pri letisku Bratislava | Lucky Canteen",
      "Lucky Canteen – moderná kantína v budove Aircraft na Ivanskej ceste. Denné menu, raňajky a rozvoz pri letisku Bratislava.",
-     f"""<section class="hero"><div class="wrap"><p class="claim">Lucky Canteen · budova Aircraft</p><h1>Kantína, ktorá ti praje</h1>
+     f"""<section class="hero"><div class="wrap"><p class="claim">Lucky Canteen · budova Aircraft</p><h1>Kantína, ktorá ti <span class="hl">praje</span></h1>
 <p class="sub-h">Chutné denné menu a raňajky pri letisku v Bratislave – už aj na rozvoz</p>
 <p class="facts"><b>Sýte obedové menu od 8 €</b> · <b>po 13:00 jedlá −30&nbsp;%</b><br>polievka, šalát a nápoj v cene · Po–Pia 7:00–14:00 · Ivanská cesta 30/B</p>
 
@@ -226,9 +227,9 @@ page("", "Denné menu a raňajky pri letisku Bratislava | Lucky Canteen",
 <div class="order"><p class="order-label">Objednaj tu:</p>
 <a class="obtn main" href="{OBJEDNAVKA}"><span aria-hidden="true">🛵</span>Objednaj si náš rozvoz</a>
 <div class="order-row"><a class="obtn bolt" href="{BOLT}" target="_blank" rel="noopener">Objednaj cez <b>Bolt Food</b></a><a class="obtn bistro" href="{BISTRO}" target="_blank" rel="noopener">Objednaj cez <b>Bistro.sk</b></a></div></div>
-<p class="intro">Vitajte v Lucky Canteen, vašej modernej kantíne priamo v budove Aircraft na Ivanskej ceste. Sme tu pre všetkých, ktorí hľadajú poctivé, rýchle a cenovo dostupné jedlo v okolí bratislavského letiska a obchodných zón v Ružinove - Galvaniho. Či už sa ponáhľate na ranný míting, alebo hľadáte kvalitný obed s kolegami, u nás ste vždy vítaní.</p></div></section>
+<p class="intro">Sme tu pre všetkých, ktorí hľadajú poctivé, rýchle a cenovo dostupné jedlo v okolí bratislavského letiska a obchodných zón v Ružinove - Galvaniho.</p></div></section>
 <div class="band">♻️ Nemáme radi plytvanie – každý deň po 13:00 jedlá z menu za pultom so zľavou 30 %</div>
-<section class="firmy" id="firmy"><div class="wrap"><h2 class="title">Obedy pre firmy</h2>
+<section class="firmy" id="firmy"><div class="wrap"><h2 class="title">Obedy <span class="hl">pre firmy</span></h2>
 <p class="lead">Hľadáte, odkiaľ zabezpečiť obedy pre váš tím? Ponúkame ALL INCLUSIVE denné menu už od 8 € – priamo v budove Aircraft alebo s dovozom k vám do firmy.</p>
 <div class="cards">
 <details open><summary><span class="ic">🍲</span>All inclusive od 8 €<span class="pm" aria-hidden="true">+</span></summary><p>Hlavné jedlo + polievka, čerstvý šalát a nápoj zdarma. Každý piatok palacinka k menu zdarma.</p></details>
@@ -238,26 +239,26 @@ page("", "Denné menu a raňajky pri letisku Bratislava | Lucky Canteen",
 </div>
 <div class="cta"><a class="btn red" href="tel:+421948130504">☏ Zavolajte nám</a><a class="btn" href="mailto:objednavky@canteen.sk?subject=Firemn%C3%A9%20obedy%20%E2%80%93%20ponuka">✉ Chcem ponuku pre firmu</a></div>
 </div></section>
-<section><div class="wrap grid2"><div class="center"><h2 class="title">Raňajkové menu</h2><img src="IMG/jedlo.jpg" alt="Raňajky" style="max-width:min(300px,100%);margin:0 auto 24px">
+<section><div class="wrap grid2"><div class="center"><h2 class="title"><span class="hl">Raňajkové</span> menu</h2><img src="IMG/jedlo.jpg" alt="Raňajky" style="max-width:min(300px,100%);margin:0 auto 24px">
 <a class="btn" href="ranajkove-menu/">Pozrieť celé raňajkové menu</a></div><div>{menu_list(RANAJKY_UVOD)}</div></div></section>
 <section class="black both"><div class="wrap photos"><img src="IMG/foto4.jpg" alt=""><img src="IMG/foto1.jpg" alt=""><img src="IMG/foto5.jpg" alt=""></div></section>
-<section><div class="wrap"><h2 class="title">Denné menu</h2>{MENUCKA_BLOCK}
-<img class="weekly" src="IMG/tyzdenne-menu.jpg" alt="Týždenné menu Lucky Canteen"></div></section>
-<section><div class="wrap lead"><h2 class="title">Raňajkové a obedové menu najvyššej kvality</h2>
+<section><div class="wrap"><h2 class="title">Denné <span class="hl">menu</span></h2>{MENUCKA_BLOCK}
+<div class="wframe"><img class="weekly" src="IMG/tyzdenne-menu.jpg" alt="Týždenné menu Lucky Canteen"><img class="wsym" src="IMG/lc-symbol.svg" alt="" aria-hidden="true"></div></div></section>
+<section><div class="wrap lead"><h2 class="title">Raňajkové a obedové menu <span class="hl">najvyššej kvality</span></h2>
 <p>Raňajky a obedy pripravujeme z kvalitných slovenských surovín – vajíčka od sliepok z voľného chovu a mäso z overených fariem. Poctivé chute, na ktoré sa oplatí vrátiť.</p></div></section>
-<section class="kde" id="kde-nas-najdete"><div class="wrap grid2"><div><h2 class="title" style="text-align:left">Kde nás nájdete</h2>
+<section class="kde" id="kde-nas-najdete"><div class="wrap grid2"><div><h2 class="title" style="text-align:left">Kde nás <span class="hl">nájdete</span></h2>
 <p><strong>Ivanská cesta 30/B, Bratislava</strong> – budova Aircraft, kúsok od letiska a biznis zón Ružinov – Galvaniho.</p>
 <p>Raňajky Po–Pia 7:00–10:30 · Obedy 11:00–14:00</p>
 <div class="btns"><a class="btn red navbtn" href="{NAVIGACIA}" target="_blank" rel="noopener">📍 Navigovať do Aircraftu</a><a class="btn" href="kontakt/">Kontakt a mapa</a></div></div>
 <img src="IMG/aircraft.jpg" alt="Budova Aircraft, Ivanská cesta 30/B – Lucky Canteen" loading="lazy"></div></section>
-<section class="contact-band"><div class="contact-box"><h2>Kontaktujte nás</h2><p>Ak máte akékoľvek otázky, neváhajte nás kontaktovať.</p>
+<section class="contact-band"><div class="contact-box"><h2><span class="hl">Kontaktujte</span> nás</h2><p>Ak máte akékoľvek otázky, neváhajte nás kontaktovať.</p>
 <a class="big" href="tel:+421948130504"><span class="ico">☏</span> +421948130504</a>
 <a class="big" href="mailto:objednavky@canteen.sk"><span class="ico">✉</span> objednavky@canteen.sk</a></div></section>""",
      "", popup=True)
 
 page("o-nas", "O nás | Poctivá kantína v budove Aircraft | Lucky Canteen",
      "Lucky Canteen – poctivá kantína na Ivanskej ceste v budove Aircraft pri letisku Bratislava.",
-     sub_hero("LUCKY CANTEEN") + """<section class="text"><div class="wrap">
+     sub_hero('LUCKY <span class="hl">CANTEEN</span>') + """<section class="text"><div class="wrap">
 <h2>Vaša poctivá kantína na Ivanskej ceste</h2>
 <p>Sme Lucky Canteen a veríme, že stravovanie počas pracovného dňa by nemalo byť len nutnou rutinou, ale chvíľou, na ktorú sa budete tešiť. Naším cieľom je priniesť kvalitné, čerstvé a s radosťou pripravené jedlo ľuďom, ktorí pracujú v rýchlom tempe a potrebujú dobiť energiu na zvyšok dňa.</p>
 <h2>Rýchle obedy bez kompromisov v kvalite</h2>
@@ -269,12 +270,12 @@ page("o-nas", "O nás | Poctivá kantína v budove Aircraft | Lucky Canteen",
 
 page("denne-menu", "Denné obedové menu Bratislava - Ivanská cesta | Lucky Canteen",
      "Aktuálne denné obedové menu Lucky Canteen – zastavte sa alebo objednajte donášku.",
-     sub_hero("Aktuálne denné obedové menu: Zastavte sa alebo objednajte donášku")
+     sub_hero('Aktuálne denné obedové <span class="hl">menu</span>: Zastavte sa alebo objednajte donášku')
      + f'<section><div class="wrap">{MENUCKA_BLOCK}</div></section>', "denne-menu/")
 
 page("ranajkove-menu", "Raňajky Bratislava letisko | Raňajkové menu | Lucky Canteen",
      "Raňajkové menu Lucky Canteen pri letisku Bratislava – Ivanská cesta 30/B.",
-     sub_hero("RAŇAJKOVÉ MENU") + f"""<section><div class="wrap grid2"><img src="IMG/jedlo.jpg" alt="Raňajky" style="max-width:min(360px,100%);margin:0 auto">
+     sub_hero('<span class="hl">RAŇAJKOVÉ</span> MENU') + f"""<section><div class="wrap grid2"><img src="IMG/jedlo.jpg" alt="Raňajky" style="max-width:min(360px,100%);margin:0 auto">
 <div>{menu_list(RANAJKY_VSETKY)}</div></div>
 <div class="wrap text" style="margin-top:30px"><p>Všetky vaječné raňajky pripravujeme zo 4 kvalitných vajec z voľného výbehu (Slovensko)</p>
 <p>Ku každým raňajkám je v cene 1 kus pečiva alebo 2 krajce chleba a čerstvá zelenina.</p>
@@ -283,17 +284,17 @@ page("ranajkove-menu", "Raňajky Bratislava letisko | Raňajkové menu | Lucky C
 
 page("kontakt", "Kontakt, adresa a donáška | Aircraft, Ivanská cesta | Lucky Canteen",
      "Kontakt na Lucky Canteen: Ivanská cesta 30/B (Aircraft), Bratislava.",
-     sub_hero("Kontakt:<br>Tešíme sa na vašu návštevu") + f"""<section><div class="wrap grid2" style="align-items:start">
-<div><h2>Kontakt</h2><p>Ak máte akékoľvek otázky, neváhajte nás kontaktovať.</p>
-<p>☏ <a href="tel:+421948130504">+421 948 130 504</a></p><p>✉ <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a></p></div>
-<div><h2>Naša adresa</h2><p><a href="https://maps.google.com/?q=Ivansk%C3%A1+cesta+30%2FB+Bratislava"><strong>Ivanská cesta 30/B, Bratislava</strong></a> – budova Aircraft</p>
-<p><a class="btn red navbtn" href="{NAVIGACIA}" target="_blank" rel="noopener">📍 Navigovať do Aircraftu</a></p>
-<img src="IMG/aircraft.jpg" alt="Budova Aircraft, Ivanská cesta 30/B"></div></div>
-<div class="wrap"><iframe class="map" src="https://maps.google.com/maps?q=Ivansk%C3%A1+cesta+30%2FB+Bratislava&amp;output=embed" title="Mapa – Lucky Canteen, Ivanská cesta 30/B" loading="lazy"></iframe></div></section>""", "kontakt/")
+     sub_hero('Kontakt:<br>Tešíme sa na vašu <span class="hl">návštevu</span>') + f"""<section class="kontakt"><div class="wrap">
+<div class="kcards"><div class="kcard"><h2>Kontakt</h2><p>Ak máte akékoľvek otázky, neváhajte nás kontaktovať.</p>
+<p class="kbig">☏ <a href="tel:+421948130504">+421 948 130 504</a></p><p class="kbig">✉ <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a></p></div>
+<div class="kcard dark"><h2>Naša adresa</h2><p><a href="https://maps.google.com/?q=Ivansk%C3%A1+cesta+30%2FB+Bratislava"><strong>Ivanská cesta 30/B, Bratislava</strong></a> – budova Aircraft</p>
+<p><a class="btn red navbtn" href="{NAVIGACIA}" target="_blank" rel="noopener">📍 Navigovať do Aircraftu</a></p></div></div>
+<div class="kmedia"><iframe class="map" src="https://maps.google.com/maps?q=Ivansk%C3%A1+cesta+30%2FB+Bratislava&amp;output=embed" title="Mapa – Lucky Canteen, Ivanská cesta 30/B" loading="lazy"></iframe>
+<img src="IMG/aircraft.jpg" alt="Budova Aircraft, Ivanská cesta 30/B"></div></div></section>""", "kontakt/")
 
 page("ochrana-sukromia", "Ochrana súkromia a cookies | Lucky Canteen",
      "Zásady ochrany osobných údajov a používania cookies na webe Lucky Canteen.",
-     sub_hero("Ochrana súkromia a cookies") + """<section class="text"><div class="wrap">
+     sub_hero('Ochrana <span class="hl">súkromia</span> a cookies') + """<section class="text"><div class="wrap">
 <h2>Prevádzkovateľ</h2>
 <p>Sasam s.r.o., Medveďovej 19, 851 04 Bratislava, IČO 57589801 (prevádzka Lucky Canteen, Ivanská cesta 30/B, Bratislava). Kontakt: <a href="mailto:objednavky@canteen.sk">objednavky@canteen.sk</a>, +421 948 130 504.</p>
 <h2>Cookies a podobné technológie</h2>
