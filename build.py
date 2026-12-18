@@ -161,6 +161,13 @@ function lcCookies(){document.getElementById('cookiebar').classList.add('open')}
 try{if(!localStorage.getItem('lcConsent'))lcCookies()}catch(e){lcCookies()}</script>"""
 
 
+SVIATKY = """<div class="sviatky" id="sviatky"><div class="wrap"><p><strong>Sviatočné otváracie hodiny:</strong> 21. 12. – 27. 12. zatvorené · 28. 12. – 8. 1. otvorené 9:00 – 13:00 (okrem 1. 1. a 6. 1.) · 1. 1. a 6. 1. zatvorené · Od 9. 1. 2027 opäť bežné otváracie hodiny. <a href="IMG/sviatky.jpg" target="_blank" rel="noopener">Zobraziť oznam</a></p><button class="sv-x" aria-label="Zavrieť oznam" onclick="svClose()">×</button></div></div>
+<script>(function(){var b=document.getElementById('sviatky');var p0=null;function fit(){var h=document.querySelector('header'),hr=document.querySelector('main .hero'),bh=b&&b.parentNode?b.offsetHeight:0;if(h)h.style.top=bh+'px';if(hr){hr.style.paddingTop='';if(bh){p0=parseFloat(getComputedStyle(hr).paddingTop);hr.style.paddingTop=(p0+bh)+'px'}}}
+window.svClose=function(){try{sessionStorage.setItem('lcSviatky','1')}catch(e){}b.remove();fit()};var skry=new Date()>=new Date(2027,0,9);try{if(sessionStorage.getItem('lcSviatky'))skry=true}catch(e){}
+if(skry){b.remove();return}b.style.display='block';document.addEventListener('DOMContentLoaded',fit);window.addEventListener('resize',fit)})()</script>"""
+SVIATKY_CSS = ".sviatky{display:none;background:var(--red);color:var(--cream);font-size:14px;line-height:1.45}.sviatky .wrap{max-width:1200px;position:relative;padding-top:10px;padding-bottom:10px;padding-right:44px}.sviatky p{margin:0;text-align:center}.sviatky a{color:var(--cream);text-decoration:underline;font-weight:600;white-space:nowrap}.sviatky .sv-x{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--cream);font-size:26px;line-height:1;cursor:pointer;padding:4px 8px}"
+
+
 def page(path, title, desc, body, active, popup=False):
     up = "../" if path else ""
     links = []
@@ -186,9 +193,10 @@ try{{if(!sessionStorage.getItem('lcPop'))setTimeout(()=>document.getElementById(
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 {CONSENT_HEAD}
-<style>{CSS.replace("IMG/", up + "img/")}{COOKIE_CSS}{EXTRA_CSS.replace("IMG/", up + "img/")}</style></head>
+<style>{CSS.replace("IMG/", up + "img/")}{COOKIE_CSS}{EXTRA_CSS.replace("IMG/", up + "img/")}{SVIATKY_CSS}</style></head>
 <body>
 {GTM_BODY}
+{SVIATKY.replace("IMG/", up + "img/")}
 <header><div class="wrap"><a class="logo" href="{up or './'}"><img src="{up}img/lc-logo-tmave.svg" alt="Lucky Canteen" width="147" height="84"></a>
 <button class="menu-toggle" onclick="document.querySelector('nav').classList.toggle('open')">Menu</button>
 <nav>{"".join(links)}</nav></div></header>
